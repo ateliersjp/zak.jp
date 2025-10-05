@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>https://www.zakzak.co.jp/feeds/sitemap-society/?outputType=xml&amp;from=0</loc>
+    <lastmod>2025-01-11T15:00:00+09:00</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://www.zakzak.co.jp/feeds/sitemap-entertainment/?outputType=xml&amp;from=0</loc>
+    <lastmod>2025-01-11T17:21:29+09:00</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://www.zakzak.co.jp/feeds/sitemap-sports/?outputType=xml&amp;from=0</loc>
+    <lastmod>2025-01-11T15:00:00+09:00</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://www.zakzak.co.jp/feeds/sitemap-economy/?outputType=xml&amp;from=0</loc>
+    <lastmod>2025-01-11T15:00:00+09:00</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://www.zakzak.co.jp/feeds/sitemap-lifestyle/?outputType=xml&amp;from=0</loc>
+    <lastmod>2025-01-11T15:00:00+09:00</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://www.zakzak.co.jp/feeds/sitemap-health/?outputType=xml&amp;from=0</loc>
+    <lastmod>2025-01-11T10:00:00+09:00</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://www.zakzak.co.jp/feeds/sitemap-leisure/?outputType=xml&amp;from=0</loc>
+    <lastmod>2025-01-11T17:04:06+09:00</lastmod>
+  </sitemap>
+</sitemapindex>

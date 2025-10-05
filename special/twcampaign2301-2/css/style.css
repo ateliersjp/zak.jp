@@ -1,0 +1,1127 @@
+@charset "UTF-8";
+@import url(animate.css);
+:root {
+  --brand-gray: #ccc;
+  --brand-red: #f00;
+  --brand-lightblue: #1D9BF0;
+  --brand-darkgray: #3f3f3f;
+  --brand-blue: #1D5FB3;
+  --brand-green: #149137;
+  --brand-yellow: #FFB400;
+}
+
+/*!
+ * ress.css • v1.2.2
+ * MIT License
+ * github.com/filipelinhares/ress
+ */
+/* # =================================================================
+   # Global selectors
+   # ================================================================= */
+html {
+  box-sizing: border-box;
+  overflow-y: scroll;
+  /* All browsers without overlaying scrollbars */
+  -webkit-text-size-adjust: 100%;
+  /* iOS 8+ */
+}
+
+*,
+::before,
+::after {
+  background-repeat: no-repeat;
+  /* Set `background-repeat: no-repeat` to all elements and pseudo elements */
+  box-sizing: inherit;
+}
+
+::before,
+::after {
+  text-decoration: inherit;
+  /* Inherit text-decoration and vertical align to ::before and ::after pseudo elements */
+  vertical-align: inherit;
+}
+
+* {
+  padding: 0;
+  /* Reset `padding` and `margin` of all elements */
+  margin: 0;
+}
+
+/* # =================================================================
+     # General elements
+     # ================================================================= */
+/* Add the correct display in iOS 4-7.*/
+audio:not([controls]) {
+  display: none;
+  height: 0;
+}
+
+hr {
+  overflow: visible;
+  /* Show the overflow in Edge and IE */
+}
+
+/*
+  * Correct `block` display not defined for any HTML5 element in IE 8/9
+  * Correct `block` display not defined for `details` or `summary` in IE 10/11
+  * and Firefox
+  * Correct `block` display not defined for `main` in IE 11
+  */
+article,
+aside,
+details,
+figcaption,
+figure,
+footer,
+header,
+main,
+menu,
+nav,
+section,
+summary {
+  display: block;
+}
+
+summary {
+  display: list-item;
+  /* Add the correct display in all browsers */
+}
+
+small {
+  font-size: 80%;
+  /* Set font-size to 80% in `small` elements */
+}
+
+[hidden],
+template {
+  display: none;
+  /* Add the correct display in IE */
+}
+
+abbr[title] {
+  border-bottom: 1px dotted;
+  /* Add a bordered underline effect in all browsers */
+  text-decoration: none;
+  /* Remove text decoration in Firefox 40+ */
+}
+
+a {
+  background-color: transparent;
+  /* Remove the gray background on active links in IE 10 */
+  -webkit-text-decoration-skip: objects;
+  /* Remove gaps in links underline in iOS 8+ and Safari 8+ */
+}
+
+a:active,
+a:hover {
+  outline-width: 0;
+  /* Remove the outline when hovering in all browsers */
+}
+
+code,
+kbd,
+pre,
+samp {
+  font-family: monospace, monospace;
+  /* Specify the font family of code elements */
+}
+
+b,
+strong {
+  font-weight: bolder;
+  /* Correct style set to `bold` in Edge 12+, Safari 6.2+, and Chrome 18+ */
+}
+
+dfn {
+  font-style: italic;
+  /* Address styling not present in Safari and Chrome */
+}
+
+/* Address styling not present in IE 8/9 */
+mark {
+  background-color: #ff0;
+  color: #000;
+}
+
+/* https://gist.github.com/unruthless/413930 */
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+/* # =================================================================
+     # Forms
+     # ================================================================= */
+input {
+  border-radius: 0;
+}
+
+/* Apply cursor pointer to button elements */
+button,
+[type="button"],
+[type="reset"],
+[type="submit"],
+[role="button"] {
+  cursor: pointer;
+}
+
+/* Replace pointer cursor in disabled elements */
+[disabled] {
+  cursor: default;
+}
+
+[type="number"] {
+  width: auto;
+  /* Firefox 36+ */
+}
+
+[type="search"] {
+  -webkit-appearance: textfield;
+  /* Safari 8+ */
+}
+
+[type="search"]::-webkit-search-cancel-button,
+[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  /* Safari 8 */
+}
+
+textarea {
+  overflow: auto;
+  /* Internet Explorer 11+ */
+  resize: vertical;
+  /* Specify textarea resizability */
+}
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  font: inherit;
+  /* Specify font inheritance of form elements */
+}
+
+optgroup {
+  font-weight: bold;
+  /* Restore the font weight unset by the previous rule. */
+}
+
+button {
+  overflow: visible;
+  /* Address `overflow` set to `hidden` in IE 8/9/10/11 */
+}
+
+/* Remove inner padding and border in Firefox 4+ */
+button::-moz-focus-inner,
+[type="button"]::-moz-focus-inner,
+[type="reset"]::-moz-focus-inner,
+[type="submit"]::-moz-focus-inner {
+  border-style: 0;
+  padding: 0;
+}
+
+/* Replace focus style removed in the border reset above */
+button:-moz-focusring,
+[type="button"]::-moz-focus-inner,
+[type="reset"]::-moz-focus-inner,
+[type="submit"]::-moz-focus-inner {
+  outline: 1px dotted ButtonText;
+}
+
+button,
+html [type="button"],
+[type="reset"],
+[type="submit"] {
+  -webkit-appearance: button;
+  /* Correct the inability to style clickable types in iOS */
+}
+
+button,
+select {
+  text-transform: none;
+  /* Firefox 40+, Internet Explorer 11- */
+}
+
+/* Remove the default button styling in all browsers */
+button,
+input,
+select,
+textarea {
+  background-color: transparent;
+  border-style: none;
+  color: inherit;
+}
+
+/* Style select like a standard input */
+select {
+  -moz-appearance: none;
+  /* Firefox 36+ */
+  -webkit-appearance: none;
+  /* Chrome 41+ */
+}
+
+select::-ms-expand {
+  display: none;
+  /* Internet Explorer 11+ */
+}
+
+select::-ms-value {
+  color: currentColor;
+  /* Internet Explorer 11+ */
+}
+
+legend {
+  border: 0;
+  /* Correct `color` not being inherited in IE 8/9/10/11 */
+  color: inherit;
+  /* Correct the color inheritance from `fieldset` elements in IE */
+  display: table;
+  /* Correct the text wrapping in Edge and IE */
+  max-width: 100%;
+  /* Correct the text wrapping in Edge and IE */
+  white-space: normal;
+  /* Correct the text wrapping in Edge and IE */
+}
+
+::-webkit-file-upload-button {
+  -webkit-appearance: button;
+  /* Correct the inability to style clickable types in iOS and Safari */
+  font: inherit;
+  /* Change font properties to `inherit` in Chrome and Safari */
+}
+
+[type="search"] {
+  -webkit-appearance: textfield;
+  /* Correct the odd appearance in Chrome and Safari */
+  outline-offset: -2px;
+  /* Correct the outline style in Safari */
+}
+
+/* # =================================================================
+     # Specify media element style
+     # ================================================================= */
+img {
+  border-style: none;
+  /* Remove border when inside `a` element in IE 8/9/10 */
+}
+
+/* Add the correct vertical alignment in Chrome, Firefox, and Opera */
+progress {
+  vertical-align: baseline;
+}
+
+svg:not(:root) {
+  overflow: hidden;
+  /* Internet Explorer 11- */
+}
+
+audio,
+canvas,
+progress,
+video {
+  display: inline-block;
+  /* Internet Explorer 11+, Windows Phone 8.1+ */
+}
+
+/* # =================================================================
+     # Accessibility
+     # ================================================================= */
+/* Hide content from screens but not screenreaders */
+@media screen {
+  [hidden~="screen"] {
+    display: inherit;
+  }
+  [hidden~="screen"]:not(:active):not(:focus):not(:target) {
+    position: absolute !important;
+    clip: rect(0 0 0 0) !important;
+  }
+}
+
+/* Specify the progress cursor of updating elements */
+[aria-busy="true"] {
+  cursor: progress;
+}
+
+/* Specify the pointer cursor of trigger elements */
+[aria-controls] {
+  cursor: pointer;
+}
+
+/* Specify the unstyled cursor of disabled, not-editable, or otherwise inoperable elements */
+[aria-disabled] {
+  cursor: default;
+}
+
+/* # =================================================================
+     # Selection
+     # ================================================================= */
+/* Specify text selection background color and omit drop shadow */
+::-moz-selection {
+  background-color: #b3d4fc;
+  /* Required when declaring ::selection */
+  color: #000;
+  text-shadow: none;
+}
+
+::selection {
+  background-color: #b3d4fc;
+  /* Required when declaring ::selection */
+  color: #000;
+  text-shadow: none;
+}
+
+html {
+  font-size: 16px;
+}
+
+*,
+*:after,
+*:before {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  word-break: break-all;
+}
+
+html {
+  color: #333;
+  overflow-y: scroll;
+  height: 100%;
+}
+
+body {
+  font-family: "メイリオ", Meiryo, sans-serif, serif;
+  overflow: hidden;
+  position: relative;
+  background-size: cover;
+  background-color: #f5f5f5;
+  height: auto;
+  min-height: 100%;
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ol,
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+dl,
+dt,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+a,
+a:link {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  width: 100%;
+  vertical-align: top;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  padding: 0;
+}
+
+.fadeInUpTrigger,
+.fadeInTrigger {
+  opacity: 0;
+}
+
+.animate__zoomInDown {
+  animation-delay: .1s;
+}
+
+.bounceInLeftTrigger {
+  animation-delay: 2s;
+}
+
+.bounceInRightTrigger {
+  animation-delay: 2.5s;
+}
+
+.container {
+  max-width: 1110px;
+  margin: 0 auto;
+}
+
+.container p:not(:last-child) {
+  margin-bottom: 1em;
+}
+
+.container a {
+  text-decoration: none;
+  color: var(--brand-blue);
+}
+
+.row {
+  box-sizing: border-box;
+  display: flex;
+  margin-left: -1.5%;
+  margin-right: -1.5%;
+  flex-wrap: wrap;
+}
+
+.row > .col_1 {
+  box-sizing: border-box;
+  flex: 0 0 5.33333%;
+  margin-left: 1.5%;
+  margin-right: 1.5%;
+  margin-bottom: 3%;
+}
+
+.row > .col_1.col_center {
+  margin: 0 auto;
+}
+
+.row > .col_2 {
+  box-sizing: border-box;
+  flex: 0 0 13.66667%;
+  margin-left: 1.5%;
+  margin-right: 1.5%;
+  margin-bottom: 3%;
+}
+
+.row > .col_2.col_center {
+  margin: 0 auto;
+}
+
+.row > .col_3 {
+  box-sizing: border-box;
+  flex: 0 0 22%;
+  margin-left: 1.5%;
+  margin-right: 1.5%;
+  margin-bottom: 3%;
+}
+
+.row > .col_3.col_center {
+  margin: 0 auto;
+}
+
+.row > .col_4 {
+  box-sizing: border-box;
+  flex: 0 0 30.33333%;
+  margin-left: 1.5%;
+  margin-right: 1.5%;
+  margin-bottom: 3%;
+}
+
+.row > .col_4.col_center {
+  margin: 0 auto;
+}
+
+.row > .col_5 {
+  box-sizing: border-box;
+  flex: 0 0 38.66667%;
+  margin-left: 1.5%;
+  margin-right: 1.5%;
+  margin-bottom: 3%;
+}
+
+.row > .col_5.col_center {
+  margin: 0 auto;
+}
+
+.row > .col_6 {
+  box-sizing: border-box;
+  flex: 0 0 47%;
+  margin-left: 1.5%;
+  margin-right: 1.5%;
+  margin-bottom: 3%;
+}
+
+.row > .col_6.col_center {
+  margin: 0 auto;
+}
+
+.row > .col_7 {
+  box-sizing: border-box;
+  flex: 0 0 55.33333%;
+  margin-left: 1.5%;
+  margin-right: 1.5%;
+  margin-bottom: 3%;
+}
+
+.row > .col_7.col_center {
+  margin: 0 auto;
+}
+
+.row > .col_8 {
+  box-sizing: border-box;
+  flex: 0 0 63.66667%;
+  margin-left: 1.5%;
+  margin-right: 1.5%;
+  margin-bottom: 3%;
+}
+
+.row > .col_8.col_center {
+  margin: 0 auto;
+}
+
+.row > .col_9 {
+  box-sizing: border-box;
+  flex: 0 0 72%;
+  margin-left: 1.5%;
+  margin-right: 1.5%;
+  margin-bottom: 3%;
+}
+
+.row > .col_9.col_center {
+  margin: 0 auto;
+}
+
+.row > .col_10 {
+  box-sizing: border-box;
+  flex: 0 0 80.33333%;
+  margin-left: 1.5%;
+  margin-right: 1.5%;
+  margin-bottom: 3%;
+}
+
+.row > .col_10.col_center {
+  margin: 0 auto;
+}
+
+.row > .col_11 {
+  box-sizing: border-box;
+  flex: 0 0 88.66667%;
+  margin-left: 1.5%;
+  margin-right: 1.5%;
+  margin-bottom: 3%;
+}
+
+.row > .col_11.col_center {
+  margin: 0 auto;
+}
+
+.row > .col_12 {
+  box-sizing: border-box;
+  flex: 0 0 97%;
+  margin-left: 1.5%;
+  margin-right: 1.5%;
+  margin-bottom: 3%;
+}
+
+.row > .col_12.col_center {
+  margin: 0 auto;
+}
+
+@media screen and (max-width: 500px) {
+  .grid {
+    display: block;
+  }
+  .grid .col_1 {
+    flex: none;
+    width: 100%;
+    margin: 20px 0 0 0;
+  }
+  .grid .col_2 {
+    flex: none;
+    width: 100%;
+    margin: 20px 0 0 0;
+  }
+  .grid .col_3 {
+    flex: none;
+    width: 100%;
+    margin: 20px 0 0 0;
+  }
+  .grid .col_4 {
+    flex: none;
+    width: 100%;
+    margin: 20px 0 0 0;
+  }
+  .grid .col_5 {
+    flex: none;
+    width: 100%;
+    margin: 20px 0 0 0;
+  }
+  .grid .col_6 {
+    flex: none;
+    width: 100%;
+    margin: 20px 0 0 0;
+  }
+  .grid .col_7 {
+    flex: none;
+    width: 100%;
+    margin: 20px 0 0 0;
+  }
+  .grid .col_8 {
+    flex: none;
+    width: 100%;
+    margin: 20px 0 0 0;
+  }
+  .grid .col_9 {
+    flex: none;
+    width: 100%;
+    margin: 20px 0 0 0;
+  }
+  .grid .col_10 {
+    flex: none;
+    width: 100%;
+    margin: 20px 0 0 0;
+  }
+  .grid .col_11 {
+    flex: none;
+    width: 100%;
+    margin: 20px 0 0 0;
+  }
+  .grid .col_12 {
+    flex: none;
+    width: 100%;
+    margin: 20px 0 0 0;
+  }
+}
+
+.info {
+  margin-top: 2em;
+}
+
+.info .info_title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: .5em;
+}
+
+.info .info_item {
+  font-size: 1.25rem;
+  border-radius: 10px;
+  border: 1px solid var(--brand-gray);
+  margin-bottom: 1.5em;
+  background-color: #fff;
+}
+
+.info .info_item .info_item_header {
+  font-size: 1.625rem;
+  background: var(--brand-darkgray);
+  color: #fff;
+  border-radius: 9px 9px 0 0;
+  padding: .5em 0;
+  text-align: center;
+  letter-spacing: 0.2rem;
+}
+
+.info .info_item .info_item_inner {
+  padding: 1em;
+}
+
+.info .info_item .info_item_inner dl dt {
+  font-weight: bold;
+  color: var(--brand-red);
+}
+
+.info .info_item .info_item_inner dl dd {
+  margin-bottom: 1.2em;
+}
+
+.info_item_inner ol {
+  margin: 0;
+  padding: 0;
+  list-style: none; 
+  counter-reset: li;
+}
+
+.info_item_inner ol li {
+  position: relative;
+  padding-left: 2em;
+  line-height: 1.5em;
+}
+
+.info_item_inner ol li:not(:first-child) {
+  margin-top: 1em;
+}
+
+.info_item_inner ol li::before {
+  counter-increment: li;
+  content: counter(li);
+  position: absolute;
+  left: 0;
+  top: 2px;
+  display: block;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #fff;
+  border: solid 3px var(--brand-lightblue);
+  color: var(--brand-lightblue);
+  line-height: 25px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.info_item_inner ol li sub {
+  color: gray;
+}
+
+@media screen and (max-width: 500px) {
+  .info .info_item {
+    font-size: 0.875rem;
+    margin-left: 1em;
+    margin-right: 1em;
+  }
+  .info .info_item .info_item_header {
+    font-size: 1.25rem;
+    padding: .3em 0 .2em 0;
+  }
+  .info_item_inner ol li {
+    padding-left: 3em;
+  }
+}
+
+.intro {
+  background: #fff;
+  padding: 2em;
+  border-radius: 10px;
+  text-align: center;
+  border: 1px solid #ccc;
+}
+
+.intro .intro_inner {
+  box-sizing: border-box;
+  display: flex;
+  margin-left: -1.5%;
+  margin-right: -1.5%;
+  text-align: left;
+}
+
+.intro .intro_twitter {
+  box-sizing: border-box;
+  flex: 0 0 47%;
+  margin-left: 1.5%;
+  margin-right: 1.5%;
+  margin-bottom: 3%;
+}
+
+.intro .intro_twitter a.twitter-timeline {
+width:100%;
+}
+
+.intro .intro_txt,.intro .sp_text {
+  box-sizing: border-box;
+  flex: 0 0 47%;
+  margin-left: 1.5%;
+  margin-right: 1.5%;
+  margin-bottom: 3%;
+  font-size: 1.125rem;
+}
+
+.intro .intro_txt a img,.intro .sp_txt a img {
+  max-height: 100px;
+  width: auto;
+  border: 1px solid #ccc;
+  margin-top: 10px;
+}
+.intro .intro_txt a img:hover,.intro .sp_txt a img:hover {
+  opacity: 0.75;
+}
+
+.intro .intro_inner .sp_txt{
+  display: none;
+}
+
+@media screen and (max-width: 500px) {
+  .intro {
+    padding: 1em;
+    border-radius: 0;
+  }
+  .intro .intro_inner {
+    flex-direction: column;
+    flex: 100%;
+  }
+  .intro .intro_txt,.intro .sp_txt {
+    font-size: 0.875rem;
+  }
+  .intro .intro_txt {
+    display: none;
+  }
+  .intro .intro_inner .sp_txt {
+    display: block;
+  }
+  .intro .sp_txt p:nth-child(2) {
+    text-align: center;
+    margin-bottom: 15px;
+  }
+}
+
+h3.ttl_comment {
+  position: relative;
+  padding: 0.5rem 0;
+  margin: 2rem 0 1rem 0;
+  border: 3px solid #1D9BF0;
+  color: #1D9BF0;
+  font-weight: bold;
+  font-size: 1.2em;
+  text-align: center;
+  letter-spacing: 0.7rem;
+}
+
+h3.ttl_comment:before,
+h3.ttl_comment:after {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  content: "";
+  height: 0;
+  width: 0;
+}
+
+h3.ttl_comment:before {
+  border: 10px solid;
+  border-color: transparent;
+  border-top-color: #1D9BF0;
+  margin-left: -10px;
+}
+
+h3.ttl_comment:after {
+  border: 6px solid;
+  border-color: transparent;
+  border-top-color: white;
+  margin-left: -6px;
+}
+
+
+.flexBox{
+  display: flex;
+  margin-bottom: 10px;
+}
+.flexBox .item{
+  display: flex;
+  flex-direction: column;
+  border: solid 1px #ccc;
+  border-radius: 10px;
+}
+
+.flexBox .item:not(:nth-child(3)) {
+  margin-right: 10px; 
+}
+
+.flexBox .item img {
+  border-radius: 9px 9px 0 0;
+}
+
+.flexBox .item img:hover {
+  opacity: 0.75;
+}
+
+.flexBox .item .title{
+  flex: 1;
+  height: 100%;
+  min-height: 0%;
+  font-weight: bold;
+  font-size: 1rem;
+  padding: 5px ;
+}
+.flexBox .item .text{
+  flex: 2;
+  height: 100%;
+  min-height: 0%;
+  font-size: 0.8rem;
+  padding: 0 5px;
+}
+.flexBox .item .button{
+  max-height: 50px;
+  max-width:220px;
+  margin:5px auto 10px;
+  background-color: #1D9BF0;
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+.flexBox .item .button:hover{
+  background-color:#0c7abf;
+}
+
+.btn_other {
+  text-align: center;
+  padding: 10px;
+}
+
+.btn_other .button:hover {
+opacity: 0.75;
+}
+
+
+@media screen and (max-width: 500px) {
+  .flexBox {
+    display: block;
+  }
+  .flexBox .item {
+    display: block;
+    margin-bottom: 5px;
+  }
+  .flexBox .item:not(:nth-child(3)) {
+    margin-right: 0;
+  }
+  .flexBox .item .button {
+    display: block;
+    margin: 5px auto;
+  }
+}
+
+.list.disc {
+  padding-left: .8rem;
+}
+
+.list.disc > li::before {
+  content: "・";
+  margin-left: -.8rem;
+}
+
+.mv,.intro,.info_item,.note {
+  box-shadow: 0 5px 10px 0 rgba(0, 0, 0, .2)
+}
+
+.mv {
+  margin: 3em 0 2em 0;
+  border-radius: 10px;
+  background: url("../images/img_bg.png") no-repeat center 0;
+}
+
+.mv .mv_inner {
+  padding: 2em 3.5em 2em;
+}
+
+.mv .logo {
+  max-width: 890px;
+  margin: 0 auto;
+}
+
+.mv .mv_present {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mv .mv_present > li {
+  box-sizing: border-box;
+  flex: 0 0 47%;
+  margin-left: 1.5%;
+  margin-right: 1.5%;
+  margin-bottom: 3%;
+  margin-bottom: 1em;
+}
+
+.mv .mv_txt {
+  font-size: 1.75rem;
+  font-weight: bold;
+  width: 100%;
+  background-color: var(--brand-darkgray);
+  color: #fff;
+  border-radius: 0 0 10px 10px;
+  text-align: center;
+  padding: .5em;
+}
+
+.mv .mv_ttl {
+  display: flex;
+  justify-content: center;
+  border-bottom: 3px solid #f00;
+}
+
+.mv .mv_ttl span {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #fff;
+  display: inline-block;
+  padding: 8px 8px 0 8px;
+  border-radius: 5px 5px 0 0;
+  background-color: var(--brand-red);
+}
+
+@media screen and (max-width: 500px) {
+  .mv {
+    margin: 0;
+    border-radius: 0;
+    background-size: cover;
+  }
+  .mv .mv_inner {
+    padding: 1em;
+  }
+  .mv .mv_present {
+    flex-direction: column;
+  }
+  .mv .mv_present figure {
+    margin-bottom: 0;
+  }
+  .mv .mv_txt {
+    font-size: 1.25rem;
+    border-radius: 0;
+  }
+  .mv .mv_ttl span {
+    font-size: 1em;
+  }
+}
+
+.note {
+  font-size: 0.875rem;
+  border-radius: 10px;
+  border: 1px solid var(--brand-gray);
+  background: #F9F9F9;
+  margin-bottom: 1.5em;
+}
+
+.note .note_title {
+  font-size: 1.375rem;
+  background: var(--brand-gray);
+  border-radius: 9px 9px 0 0;
+  padding: .2em 0 .1em 0;
+  text-align: center;
+}
+
+.note .note_inner {
+  padding: 1em;
+}
+
+.note .em_box {
+  border-radius: 10px;
+  border: 1px solid var(--brand-red);
+  margin-top: 1em;
+  padding: 1em;
+  color: var(--brand-red);
+  background: #fff;
+}
+
+@media screen and (max-width: 500px) {
+  .note {
+    font-size: 0.75rem;
+    margin-left: 1em;
+    margin-right: 1em;
+  }
+  .note .note_title {
+    font-size: 1.25rem;
+  }
+}
+
+.global-footer-nav-container li {
+  flex: none;
+}
+
+/*# sourceMappingURL=style.css.map */
